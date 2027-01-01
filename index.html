@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Neuro Nation Neuro Explainer. A 3D teaching tool for people and families. Educational information only, not medical advice." />
+    <meta name="theme-color" content="#1d4e5f" />
+    <title>Neuro Explainer, Neuro Nation</title>
+    <link rel="icon" href="./favicon.svg" />
+  </head>
+  <body>
+    <a class="skip" href="#panel">Skip to controls</a>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"></span>
+          <div>
+            <p class="brand-kicker">Neuro Nation</p>
+            <h1>Neuro Explainer</h1>
+          </div>
+        </div>
+        <p class="owner">Dr. Chloe Giordano, PT, DPT. Neuro Nation</p>
+        <div class="top-actions">
+          <button type="button" id="btn-bigtext" aria-pressed="false">Big text</button>
+          <button type="button" id="btn-record">Recording mode</button>
+          <button type="button" id="btn-credits">Credits</button>
+        </div>
+      </header>
+
+      <p class="disclaimer" role="note">
+        Educational information only. This is not medical advice, diagnosis, or treatment. Talk with your doctor.
+      </p>
+
+      <main class="layout">
+        <section class="stage" aria-label="3D anatomy view">
+          <div id="viewport" class="viewport">
+            <canvas id="scene" tabindex="0" aria-label="3D anatomy. Drag to rotate. Scroll or pinch to zoom. Click a part to learn about it."></canvas>
+            <div id="load-status" class="load-status" role="status">Loading 3D models…</div>
+            <div id="hover-label" class="hover-label" hidden></div>
+            <div class="view-tools" role="toolbar" aria-label="View tools">
+              <button type="button" data-view="body">Body</button>
+              <button type="button" data-view="brain">Brain</button>
+              <button type="button" data-view="ear">Inner ear</button>
+              <button type="button" id="btn-reset">Reset view</button>
+              <button type="button" id="btn-spin" aria-pressed="false">Auto rotate</button>
+            </div>
+            <div id="scene-controls" class="scene-controls" hidden>
+              <button type="button" id="btn-play">Play</button>
+              <button type="button" id="btn-pause">Pause</button>
+              <button type="button" id="btn-step">Step</button>
+              <label>Timeline
+                <input id="scene-time" type="range" min="0" max="26" step="0.1" value="0" />
+              </label>
+            </div>
+            <div id="webgl-fallback" class="fallback" hidden>
+              <h2>3D view is not available</h2>
+              <p>This browser cannot show the 3D models. You can still read every structure, condition, symptom, and exercise in the lists.</p>
+            </div>
+          </div>
+          <div id="record-frame" class="record-frame" hidden>
+            <div class="record-safe">
+              <p class="record-brand">NEURO NATION</p>
+              <h2 id="record-title">Why do my feet freeze in doorways?</h2>
+              <p id="record-line1">The basal ganglia help start a step.</p>
+              <p id="record-line2">A doorway can make that start signal fade.</p>
+              <p id="record-line3">A floor line gives the eyes a new route.</p>
+              <p class="record-disclaimer">Educational information only. Not medical advice. Talk with your doctor.</p>
+            </div>
+          </div>
+        </section>
+
+        <aside id="panel" class="panel">
+          <div class="tabs" role="tablist" aria-label="Teaching tools">
+            <button type="button" role="tab" id="tab-scenes" aria-controls="pane-scenes" aria-selected="true">Video scenes</button>
+            <button type="button" role="tab" id="tab-explore" aria-controls="pane-explore" aria-selected="false">Explore</button>
+            <button type="button" role="tab" id="tab-conditions" aria-controls="pane-conditions" aria-selected="false">Conditions</button>
+            <button type="button" role="tab" id="tab-symptoms" aria-controls="pane-symptoms" aria-selected="false">Symptoms</button>
+            <button type="button" role="tab" id="tab-exercises" aria-controls="pane-exercises" aria-selected="false">Exercises</button>
+            <button type="button" role="tab" id="tab-pathway" aria-controls="pane-pathway" aria-selected="false">Pathway</button>
+          </div>
+
+          <section id="pane-scenes" class="pane" role="tabpanel" aria-labelledby="tab-scenes">
+            <h2>What do you want to show?</h2>
+            <p class="hint">One click sets the camera, highlights, motion, title, and captions. Each scene is slow and lasts about 15 to 30 seconds.</p>
+            <div id="scene-list" class="stack"></div>
+          </section>
+
+          <section id="pane-explore" class="pane" role="tabpanel" aria-labelledby="tab-explore" hidden>
+            <h2>Show or hide parts</h2>
+            <div id="layer-toggles" class="checks"></div>
+            <label class="field">Find a part
+              <input id="part-search" type="search" placeholder="Try thalamus or sciatic" autocomplete="off" />
+            </label>
+            <ul id="part-results" class="results"></ul>
+            <p class="hint">Click a part in the 3D view, or choose one from the list. Drag to rotate. Scroll to zoom.</p>
+          </section>
+
+          <section id="pane-conditions" class="pane" role="tabpanel" aria-labelledby="tab-conditions" hidden>
+            <h2>What condition are you learning about?</h2>
+            <label class="field">Choose a condition
+              <select id="condition-select"></select>
+            </label>
+            <label class="field" id="sci-wrap" hidden>Spinal cord level
+              <select id="sci-level"></select>
+            </label>
+          </section>
+
+          <section id="pane-symptoms" class="pane" role="tabpanel" aria-labelledby="tab-symptoms" hidden>
+            <h2>What are you noticing?</h2>
+            <p class="hint">A symptom can come from more than one place. This view shows common places. It does not diagnose.</p>
+            <div id="symptom-list" class="chip-list"></div>
+          </section>
+
+          <section id="pane-exercises" class="pane" role="tabpanel" aria-labelledby="tab-exercises" hidden>
+            <h2>What practice can help?</h2>
+            <p class="hint">These are example exercise types for learning. They are not a home program. A clinician can help choose what fits you.</p>
+            <div id="exercise-list" class="stack"></div>
+          </section>
+
+          <section id="pane-pathway" class="pane" role="tabpanel" aria-labelledby="tab-pathway" hidden>
+            <h2>How does a signal travel?</h2>
+            <p>Watch a signal travel from the brain, down the spinal cord, out a nerve, and into a muscle.</p>
+            <label class="field">Show where a condition can disrupt the path
+              <select id="pathway-condition"></select>
+            </label>
+            <button type="button" id="btn-play-path">Play pathway</button>
+            <p id="pathway-note" class="hint"></p>
+          </section>
+
+          <article id="info-card" class="card" aria-live="polite">
+            <p class="card-kicker">Start here</p>
+            <h2>What do you want to learn?</h2>
+            <p>Pick a video scene, or click a part to learn what it does.</p>
+          </article>
+        </aside>
+      </main>
+
+      <section id="credits" class="credits" hidden>
+        <div class="credits-inner">
+          <button type="button" id="btn-close-credits" class="close">Close credits</button>
+          <h2>Credits and licenses</h2>
+          <div id="credits-body"></div>
+        </div>
+      </section>
+
+      <section id="record-setup" class="record-setup" hidden>
+        <form id="record-form">
+          <h2>Recording mode</h2>
+          <p>This hides the menus so you can screen record or take a screenshot.</p>
+          <label class="field">Title
+            <input id="rec-title" maxlength="90" value="Why do my feet freeze in doorways?" />
+          </label>
+          <label class="field">Caption 1
+            <input id="rec-c1" maxlength="90" value="The basal ganglia help start a step." />
+          </label>
+          <label class="field">Caption 2
+            <input id="rec-c2" maxlength="90" value="A doorway can make that start signal fade." />
+          </label>
+          <label class="field">Caption 3
+            <input id="rec-c3" maxlength="90" value="A floor line gives the eyes a new route." />
+          </label>
+          <fieldset>
+            <legend>Frame</legend>
+            <label><input type="radio" name="frame" value="9:16" checked /> 9:16 Reels</label>
+            <label><input type="radio" name="frame" value="1:1" /> 1:1 post</label>
+            <label><input type="radio" name="frame" value="16:9" /> 16:9 wide</label>
+          </fieldset>
+          <fieldset>
+            <legend>Background</legend>
+            <label><input type="radio" name="bg" value="studio" checked /> Studio</label>
+            <label><input type="radio" name="bg" value="light" /> Solid light</label>
+            <label><input type="radio" name="bg" value="dark" /> Solid dark</label>
+            <label><input type="radio" name="bg" value="green" /> Green for compositing</label>
+          </fieldset>
+          <label class="check"><input type="checkbox" id="rec-spin" /> Slow auto rotate</label>
+          <label class="check"><input type="checkbox" id="rec-play-scene" checked /> Play the current scene</label>
+          <div class="row">
+            <button type="submit">Start recording view</button>
+            <button type="button" id="btn-cancel-record">Cancel</button>
+          </div>
+          <p class="hint">Press Escape to leave recording mode. Play controls hide while recording.</p>
+        </form>
+      </section>
+    </div>
+    <div id="text-alt" class="sr-only">
+      Text list of major parts is available in the Explore search. If 3D does not load, use the lists and cards.
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

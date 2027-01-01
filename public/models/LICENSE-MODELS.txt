@@ -1,0 +1,20 @@
+Model licenses for Neuro Explainer
+
+brain.glb
+  Source: Brain Project, https://github.com/itayinbarr/brainproject
+  License: CC BY-SA 4.0
+  Derived from Z-Anatomy (CC BY-SA 4.0) and BodyParts3D.
+  Keep this notice with the file. Adapted display in this app remains CC BY-SA 4.0.
+
+nervous.glb, muscles.glb, skeleton.glb, skin.glb
+  Source: Human Autonomy, https://github.com/Nirmitee-tech/human-autonomy
+  BodyParts3D, © The Database Center for Life Science, CC BY 4.0
+  HuBMAP spinal cord, CC BY 4.0
+  Drawn nerves, Nirmitee, CC BY 4.0
+
+inner-ear.glb
+  OpenEar, Sieber et al., CC BY 4.0
+  doi:10.5281/zenodo.1473724
+  Web adaptation credit: 3D Neurosurgical Atlas / OpenEar ALPHA
+
+Not used: University of Dundee inner ear (CC BY-NC-SA); nqwrc/3d-anatomy (CC BY-NC-SA).
