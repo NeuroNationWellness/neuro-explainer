@@ -53,3 +53,5 @@ See the in-app Credits page for the full notices.
 ## Live site
 
 https://neuronationwellness.github.io/neuro-explainer/
+
+GitHub Pages publishes this site from the Deploy GitHub Pages workflow on main.
